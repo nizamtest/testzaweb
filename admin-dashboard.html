@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RMSTS - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">RMSTS <span>Admin</span></a>
+                <div class="nav-links">
+                    <span style="color: #0056b3; font-weight: 600;"><i class="fas fa-user-shield"></i> Nurul (Admin)</span>
+                    <a href="index.html" class="btn-outline" style="padding: 8px 20px;">View Store</a>
+                    <a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container dashboard-container">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <h1><i class="fas fa-tachometer-alt"></i> Admin Dashboard - RMSTS</h1>
+                        <p style="color: #666; margin-top: 5px;">System Administration Panel | Last Updated: Today 09:45 AM</p>
+                    </div>
+                    <div style="display: flex; gap: 15px;">
+                        <button class="btn" onclick="refreshDashboard()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Key Metrics -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-label">Total Sales Today</div>
+                    <div class="metric-value">RM 450.00</div>
+                    <p style="color: #666; font-size: 0.9rem;">
+                        <i class="fas fa-arrow-up" style="color: #28a745;"></i> 12% from yesterday
+                    </p>
+                </div>
+                
+                <div class="metric-card success">
+                    <div class="metric-label">Pending Applications</div>
+                    <div class="metric-value">5</div>
+                    <p style="color: #666; font-size: 0.9rem;">
+                        <i class="fas fa-clock" style="color: #ffc107;"></i> Requires review
+                    </p>
+                </div>
+                
+                <div class="metric-card info">
+                    <div class="metric-label">Active Products</div>
+                    <div class="metric-value">12</div>
+                    <p style="color: #666; font-size: 0.9rem;">
+                        <i class="fas fa-box" style="color: #17a2b8;"></i> Across 4 categories
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="url-box">
+                <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                <p style="color: #666; margin-bottom: 25px;">Manage system operations from the dashboard</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                    <a href="admin-products.html" class="quick-action-card">
+                        <div style="text-align: center; padding: 30px;">
+                            <div style="font-size: 3rem; color: #0056b3; margin-bottom: 20px;">
+                                <i class="fas fa-boxes"></i>
+                            </div>
+                            <h3 style="color: #0056b3; margin-bottom: 15px;">Manage Products</h3>
+                            <p style="color: #666;">Add, edit, or remove exam bundles from the catalog</p>
+                            <div style="margin-top: 20px; color: #0056b3; font-weight: 600;">
+                                DFD Process 1.0
+                            </div>
+                        </div>
+                    </a>
+                    
+                    <a href="admin-approvals.html" class="quick-action-card">
+                        <div style="text-align: center; padding: 30px;">
+                            <div style="font-size: 3rem; color: #28a745; margin-bottom: 20px;">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                            <h3 style="color: #28a745; margin-bottom: 15px;">Review Applications</h3>
+                            <p style="color: #666;">Approve or reject reseller registration requests</p>
+                            <div style="margin-top: 20px; color: #28a745; font-weight: 600;">
+                                DFD Process 2.0
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Recent Activity -->
+            <div class="commission-table">
+                <div class="table-header">
+                    <h3><i class="fas fa-history"></i> Recent System Activity</h3>
+                    <button class="btn" style="padding: 10px 20px;">View All Logs</button>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Action</th>
+                            <th>User</th>
+                            <th>Details</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>09:30 AM</td>
+                            <td>Product Upload</td>
+                            <td>Admin</td>
+                            <td>Added "SPM Chemistry Set"</td>
+                            <td><span class="status-badge success">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>09:15 AM</td>
+                            <td>Reseller Approved</td>
+                            <td>Admin</td>
+                            <td>Approved Ahmad's application</td>
+                            <td><span class="status-badge success">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>08:45 AM</td>
+                            <td>Commission Payout</td>
+                            <td>System</td>
+                            <td>Processed 3 reseller payments</td>
+                            <td><span class="status-badge success">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>08:30 AM</td>
+                            <td>New Application</td>
+                            <td>Reseller</td>
+                            <td>Siti Sarah registered</td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                        </tr>
+                        <tr>
+                            <td>Yesterday</td>
+                            <td>Product Update</td>
+                            <td>Admin</td>
+                            <td>Updated Year 6 UASA pricing</td>
+                            <td><span class="status-badge success">Completed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>RMSTS - Reseller Management & Sales Tracking System | Admin Panel v2.1</p>
+            <p>© 2025 Group Kacip Project. For demonstration purposes only.</p>
+        </div>
+    </footer>
+
+    <script>
+        function refreshDashboard() {
+            const btn = event.target;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-sync-alt"></i> Refresh';
+                btn.disabled = false;
+                alert('Dashboard refreshed successfully!');
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

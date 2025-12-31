@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RMSTS - Manage Products</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="admin-dashboard.html" class="logo">RMSTS <span>Admin</span></a>
+                <div class="nav-links">
+                    <a href="admin-dashboard.html"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+                    <a href="admin-approvals.html">Review Applications</a>
+                    <a href="#" class="logout-btn">Logout</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1 class="page-title"><i class="fas fa-boxes"></i> Manage Products</h1>
+            <p style="text-align: center; color: #666; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                DFD Process 1.0: "Manage Products" - Upload, edit, and remove exam bundles from the catalog
+            </p>
+            
+            <!-- Add New Product Form -->
+            <div class="form-container" style="max-width: 800px;">
+                <h2 class="form-title"><i class="fas fa-plus-circle"></i> Add New Product</h2>
+                <form id="productForm">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 25px;">
+                        <div class="form-group">
+                            <label for="productName">Product Name *</label>
+                            <input type="text" id="productName" name="productName" placeholder="e.g., SPM Chemistry Complete Set" required>
+                            <div class="tooltip">Please enter product name</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productPrice">Price (RM) *</label>
+                            <input type="number" id="productPrice" name="productPrice" placeholder="30.00" min="0" step="0.01" required>
+                            <div class="tooltip">Please enter product price</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productCategory">Subject Category *</label>
+                        <select id="productCategory" name="productCategory" required>
+                            <option value="" disabled selected>Select a category</option>
+                            <option value="math">Mathematics</option>
+                            <option value="science">Science</option>
+                            <option value="english">English</option>
+                            <option value="malay">Bahasa Melayu</option>
+                            <option value="history">History</option>
+                            <option value="geography">Geography</option>
+                            <option value="composite">Composite Subjects</option>
+                        </select>
+                        <div class="tooltip">Please select a category</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productDescription">Product Description</label>
+                        <textarea id="productDescription" name="productDescription" placeholder="Describe the exam bundle contents, features, and target audience..." rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productFile" style="display: flex; align-items: center; justify-content: space-between;">
+                            <span>Exam Bundle PDF * (Required by DFD)</span>
+                            <span style="font-size: 0.85rem; color: #666;"><i class="fas fa-info-circle"></i> Max 50MB</span>
+                        </label>
+                        <div style="border: 2px dashed #ddd; border-radius: 6px; padding: 30px; text-align: center; background: #f8f9fa;">
+                            <i class="fas fa-cloud-upload-alt" style="font-size: 2.5rem; color: #0056b3; margin-bottom: 15px;"></i>
+                            <p style="color: #666; margin-bottom: 15px;">Drag & drop your PDF file here or click to browse</p>
+                            <input type="file" id="productFile" name="productFile" accept=".pdf" required style="display: block; margin: 0 auto;">
+                            <div class="tooltip">Please upload PDF file</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-note">
+                        <strong><i class="fas fa-exclamation-circle"></i> Important:</strong> 
+                        All uploaded exam bundles must be in PDF format and properly formatted for printing. 
+                        Files are automatically watermarked with customer details upon purchase.
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn" style="width: 100%;">
+                            <i class="fas fa-upload"></i> Upload Product
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Existing Products Table -->
+            <div class="commission-table" style="margin-top: 60px;">
+                <div class="table-header">
+                    <h3><i class="fas fa-list"></i> Existing Products (12 Items)</h3>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn-outline" style="padding: 10px 20px;">Export List</button>
+                        <button class="btn" style="padding: 10px 20px;">Refresh</button>
+                    </div>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Upload Date</th>
+                            <th>Downloads</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PRD-001</td>
+                            <td><strong>Year 6 UASA Complete Exam Set</strong></td>
+                            <td>Composite Subjects</td>
+                            <td class="amount">RM 30.00</td>
+                            <td>15/10/2025</td>
+                            <td>142</td>
+                            <td>
+                                <button class="btn" style="padding: 5px 15px; margin-right: 5px;">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="logout-btn" style="padding: 5px 15px;">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>PRD-002</td>
+                            <td><strong>Form 3 PT3 Practice Papers</strong></td>
+                            <td>Composite Subjects</td>
+                            <td class="amount">RM 45.00</td>
+                            <td>12/10/2025</td>
+                            <td>98</td>
+                            <td>
+                                <button class="btn" style="padding: 5px 15px; margin-right: 5px;">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="logout-btn" style="padding: 5px 15px;">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>PRD-003</td>
+                            <td><strong>SPM Additional Mathematics Mastery</strong></td>
+                            <td>Mathematics</td>
+                            <td class="amount">RM 55.00</td>
+                            <td>10/10/2025</td>
+                            <td>76</td>
+                            <td>
+                                <button class="btn" style="padding: 5px 15px; margin-right: 5px;">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="logout-btn" style="padding: 5px 15px;">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>PRD-004</td>
+                            <td><strong>SPM Chemistry Complete Set</strong></td>
+                            <td>Science</td>
+                            <td class="amount">RM 50.00</td>
+                            <td>08/10/2025</td>
+                            <td>63</td>
+                            <td>
+                                <button class="btn" style="padding: 5px 15px; margin-right: 5px;">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="logout-btn" style="padding: 5px 15px;">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>PRD-005</td>
+                            <td><strong>SPM English Essay Collection</strong></td>
+                            <td>English</td>
+                            <td class="amount">RM 35.00</td>
+                            <td>05/10/2025</td>
+                            <td>89</td>
+                            <td>
+                                <button class="btn" style="padding: 5px 15px; margin-right: 5px;">
+                                    <i class="fas fa-edit"></i> Edit
+                                </button>
+                                <button class="logout-btn" style="padding: 5px 15px;">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 20px; border-top: 1px solid #eee;">
+                    <div>
+                        <p style="color: #666; font-size: 0.9rem;">Showing 5 of 12 products</p>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn-outline" style="padding: 8px 20px;">Previous</button>
+                        <button class="btn" style="padding: 8px 20px;">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>RMSTS - Reseller Management & Sales Tracking System | Admin Panel v2.1</p>
+            <p>© 2025 Group Kacip Project. For demonstration purposes only.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('productForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const productName = document.getElementById('productName').value;
+            const fileInput = document.getElementById('productFile');
+            
+            if (fileInput.files.length === 0) {
+                alert('Please upload an exam bundle PDF file as required by DFD Process 1.0');
+                return;
+            }
+            
+            alert(`Product "${productName}" uploaded successfully!\n\nDFD Process 1.0: Product management completed. File stored in system database.`);
+            this.reset();
+        });
+    </script>
+</body>
+</html>

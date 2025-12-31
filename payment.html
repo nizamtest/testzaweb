@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToyyibPay Secure Payment - RMSTS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="payment-page">
+    <main>
+        <div class="container payment-container">
+            <div class="payment-card">
+                <div class="payment-header">
+                    <h2>ToyyibPay Secure Payment</h2>
+                    <div class="secure-badge">Secure Gateway</div>
+                </div>
+                
+                <div class="payment-details">
+                    <p><strong>Merchant:</strong> RMSTS Education</p>
+                    <p><strong>Amount:</strong> <span class="amount">RM 30.00</span></p>
+                    <p><strong>Reference:</strong> RMSTS-2025-001</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bank">Select Bank</label>
+                    <select id="bank" name="bank" required>
+                        <option value="" disabled selected>Choose your bank</option>
+                        <option value="maybank">Maybank2u</option>
+                        <option value="cimb">CIMB Clicks</option>
+                        <option value="public">Public Bank</option>
+                        <option value="rhb">RHB Now</option>
+                        <option value="hongleong">Hong Leong Connect</option>
+                    </select>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <a href="success.html" class="btn btn-success" style="width: 100%; padding: 15px; font-size: 1.1rem;">
+                        Confirm Payment
+                    </a>
+                </div>
+                
+                <div style="text-align: center; margin-top: 25px;">
+                    <a href="checkout.html" style="color: #0056b3; text-decoration: none;">← Back to Checkout</a>
+                </div>
+                
+                <div style="margin-top: 30px; padding: 15px; background: #f8f9fa; border-radius: 6px; text-align: center;">
+                    <p style="font-size: 0.85rem; color: #666; margin: 0;">
+                        <strong>Security Notice:</strong> This is a mock payment gateway for educational purposes only.
+                        No actual transaction will occur.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

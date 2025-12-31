@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RMSTS - Reseller Approvals</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="admin-dashboard.html" class="logo">RMSTS <span>Admin</span></a>
+                <div class="nav-links">
+                    <a href="admin-dashboard.html"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+                    <a href="admin-products.html">Manage Products</a>
+                    <a href="#" class="logout-btn">Logout</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1 class="page-title"><i class="fas fa-user-check"></i> Reseller Approvals</h1>
+            <p style="text-align: center; color: #666; margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                DFD Process 2.0: "Reseller Approvals" - Review and approve/reject new reseller applications. 
+                This process determines access to the reseller portal and commission tracking.
+            </p>
+            
+            <!-- Pending Applications -->
+            <div class="commission-table">
+                <div class="table-header">
+                    <div>
+                        <h3><i class="fas fa-clock"></i> Pending Applications (5)</h3>
+                        <p style="color: #666; margin-top: 5px;">Click approve/reject to process applications</p>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn-outline" style="padding: 10px 20px;">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                        <button class="btn" style="padding: 10px 20px;" onclick="refreshApplications()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Application ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Bank Details</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>APP-2025-001</td>
+                            <td><strong>Ahmad bin Hassan</strong></td>
+                            <td>ahmad.hassan@email.com</td>
+                            <td>012-3456789</td>
+                            <td>Maybank - 1234567890</td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                            <td>
+                                <button class="btn btn-success" style="padding: 8px 20px; margin-right: 10px;" 
+                                        onclick="approveApplication('Ahmad bin Hassan')">
+                                    <i class="fas fa-check"></i> Approve
+                                </button>
+                                <button class="logout-btn" style="padding: 8px 20px;" 
+                                        onclick="rejectApplication('Ahmad bin Hassan')">
+                                    <i class="fas fa-times"></i> Reject
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>APP-2025-002</td>
+                            <td><strong>Siti Sarah binti Abdullah</strong></td>
+                            <td>sitisarah@email.com</td>
+                            <td>013-9876543</td>
+                            <td>CIMB - 9876543210</td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                            <td>
+                                <button class="btn btn-success" style="padding: 8px 20px; margin-right: 10px;" 
+                                        onclick="approveApplication('Siti Sarah binti Abdullah')">
+                                    <i class="fas fa-check"></i> Approve
+                                </button>
+                                <button class="logout-btn" style="padding: 8px 20px;" 
+                                        onclick="rejectApplication('Siti Sarah binti Abdullah')">
+                                    <i class="fas fa-times"></i> Reject
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>APP-2025-003</td>
+                            <td><strong>Raj Kumar a/l Muthu</strong></td>
+                            <td>raj.kumar@email.com</td>
+                            <td>014-5678901</td>
+                            <td>Public Bank - 4567890123</td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                            <td>
+                                <button class="btn btn-success" style="padding: 8px 20px; margin-right: 10px;" 
+                                        onclick="approveApplication('Raj Kumar a/l Muthu')">
+                                    <i class="fas fa-check"></i> Approve
+                                </button>
+                                <button class="logout-btn" style="padding: 8px 20px;" 
+                                        onclick="rejectApplication('Raj Kumar a/l Muthu')">
+                                    <i class="fas fa-times"></i> Reject
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>APP-2025-004</td>
+                            <td><strong>Muhammad Ali bin Ismail</strong></td>
+                            <td>ali.ismail@email.com</td>
+                            <td>011-2233445</td>
+                            <td>RHB Bank - 7890123456</td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                            <td>
+                                <button class="btn btn-success" style="padding: 8px 20px; margin-right: 10px;" 
+                                        onclick="approveApplication('Muhammad Ali bin Ismail')">
+                                    <i class="fas fa-check"></i> Approve
+                                </button>
+                                <button class="logout-btn" style="padding: 8px 20px;" 
+                                        onclick="rejectApplication('Muhammad Ali bin Ismail')">
+                                    <i class="fas fa-times"></i> Reject
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>APP-2025-005</td>
+                            <td><strong>Tan Mei Ling</strong></td>
+                            <td>tanmeiling@email.com</td>
+                            <td>016-7788990</td>
+                            <td>Hong Leong Bank - 2345678901</td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                            <td>
+                                <button class="btn btn-success" style="padding: 8px 20px; margin-right: 10px;" 
+                                        onclick="approveApplication('Tan Mei Ling')">
+                                    <i class="fas fa-check"></i> Approve
+                                </button>
+                                <button class="logout-btn" style="padding: 8px 20px;" 
+                                        onclick="rejectApplication('Tan Mei Ling')">
+                                    <i class="fas fa-times"></i> Reject
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Recently Processed -->
+            <div class="commission-table" style="margin-top: 40px;">
+                <div class="table-header">
+                    <h3><i class="fas fa-history"></i> Recently Processed Applications</h3>
+                </div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Application ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Decision</th>
+                            <th>Processed By</th>
+                            <th>Date</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>APP-2025-012</td>
+                            <td><strong>Lee Wei Chen</strong></td>
+                            <td>leewc@email.com</td>
+                            <td><span class="status-badge success">Approved</span></td>
+                            <td>Nurul (Admin)</td>
+                            <td>18/10/2025</td>
+                            <td>Complete documentation</td>
+                        </tr>
+                        <tr>
+                            <td>APP-2025-011</td>
+                            <td><strong>Fatimah binti Aziz</strong></td>
+                            <td>fatimah.aziz@email.com</td>
+                            <td><span class="status-badge rejected">Rejected</span></td>
+                            <td>Nurul (Admin)</td>
+                            <td>17/10/2025</td>
+                            <td>Incomplete bank details</td>
+                        </tr>
+                        <tr>
+                            <td>APP-2025-010</td>
+                            <td><strong>John Lim</strong></td>
+                            <td>johnlim@email.com</td>
+                            <td><span class="status-badge success">Approved</span></td>
+                            <td>Nurul (Admin)</td>
+                            <td>16/10/2025</td>
+                            <td>Education background verified</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- DFD Process Explanation -->
+            <div style="max-width: 800px; margin: 40px auto 0; padding: 25px; background: #e9f2ff; border-radius: 12px;">
+                <h3 style="color: #0056b3; margin-bottom: 15px;">
+                    <i class="fas fa-project-diagram"></i> DFD Process 2.0: Reseller Approvals Workflow
+                </h3>
+                <ol style="color: #333; line-height: 1.8; margin-left: 20px;">
+                    <li><strong>Application Submission:</strong> Reseller submits registration with bank details</li>
+                    <li><strong>Admin Review:</strong> Admin reviews application completeness and validity</li>
+                    <li><strong>Decision:</strong> Admin approves (creates reseller account) or rejects (notifies applicant)</li>
+                    <li><strong>Account Activation:</strong> Approved resellers receive login credentials and unique referral link</li>
+                    <li><strong>Commission Tracking:</strong> System begins tracking sales for commission calculation</li>
+                </ol>
+                <div style="margin-top: 20px; padding: 15px; background: white; border-radius: 8px;">
+                    <p style="color: #666; margin: 0;">
+                        <i class="fas fa-info-circle" style="color: #0056b3;"></i> 
+                        <strong>Note:</strong> Bank details are critical for commission payments and are stored securely in the system database.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>RMSTS - Reseller Management & Sales Tracking System | Admin Panel v2.1</p>
+            <p>© 2025 Group Kacip Project. For demonstration purposes only.</p>
+        </div>
+    </footer>
+
+    <script>
+        function approveApplication(resellerName) {
+            // JavaScript alert as requested
+            alert(`Application Approved for ${resellerName}\n\nReseller account has been activated. Unique referral link generated. Commission tracking enabled.`);
+            
+            // Visual feedback
+            const row = event.target.closest('tr');
+            row.style.backgroundColor = '#e8f5e9';
+            setTimeout(() => {
+                row.style.backgroundColor = '';
+                row.style.display = 'none';
+            }, 1000);
+        }
+        
+        function rejectApplication(resellerName) {
+            if (confirm(`Are you sure you want to reject ${resellerName}'s application?`)) {
+                alert(`Application Rejected for ${resellerName}\n\nApplicant will be notified via email.`);
+                
+                // Visual feedback
+                const row = event.target.closest('tr');
+                row.style.backgroundColor = '#ffebee';
+                setTimeout(() => {
+                    row.style.backgroundColor = '';
+                    row.style.display = 'none';
+                }, 1000);
+            }
+        }
+        
+        function refreshApplications() {
+            const btn = event.target;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Refreshing...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-sync-alt"></i> Refresh';
+                btn.disabled = false;
+                alert('Applications list refreshed!');
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

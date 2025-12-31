@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RMSTS - Reseller Registration</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">RMSTS <span>Store</span></a>
+                <div class="nav-links">
+                    <a href="index.html">Customer Store</a>
+                    <a href="reseller-login.html">Reseller Login</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1 class="page-title">Become a Reseller</h1>
+            
+            <div class="form-container">
+                <h2 class="form-title">Join as a Reseller</h2>
+                <form id="resellerForm" action="reseller-login.html" method="GET">
+                    <div class="form-group">
+                        <label for="resellerName">Full Name</label>
+                        <input type="text" id="resellerName" name="resellerName" placeholder="Enter your full name" required>
+                        <div class="tooltip">Please fill out this field</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="resellerEmail">Email Address</label>
+                        <input type="email" id="resellerEmail" name="resellerEmail" placeholder="Enter your email" required>
+                        <div class="tooltip">Please enter a valid email address</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="resellerPhone">Phone Number</label>
+                        <input type="tel" id="resellerPhone" name="resellerPhone" placeholder="e.g., 012-3456789" required>
+                        <div class="tooltip">Please enter your phone number</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bankDetails">Bank Details (Critical for Commission Payment)</label>
+                        <textarea id="bankDetails" name="bankDetails" placeholder="Enter your Bank Name & Account Number
+Example: Maybank - 1234567890" required></textarea>
+                        <div class="tooltip">This field is required for commission payments</div>
+                    </div>
+                    
+                    <div class="form-note">
+                        <strong>Note:</strong> This information is critical for commission tracking and payments. 
+                        Your bank details are securely stored and only used for commission disbursements.
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">
+                            Submit Application
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="login-link">
+                    <p>Already have an account? <a href="reseller-login.html">Login here</a></p>
+                </div>
+            </div>
+            
+            <div style="max-width: 600px; margin: 40px auto 0; padding: 20px; background: #e9f2ff; border-radius: 8px;">
+                <h3 style="color: #0056b3; margin-bottom: 15px;">Reseller Benefits:</h3>
+                <ul style="color: #333; line-height: 1.8;">
+                    <li><strong>20% Commission</strong> on every sale through your unique link</li>
+                    <li><strong>Real-time Dashboard</strong> to track sales and earnings</li>
+                    <li><strong>Monthly Payouts</strong> directly to your bank account</li>
+                    <li><strong>Marketing Materials</strong> provided for promotion</li>
+                    <li><strong>Dedicated Support</strong> for reseller inquiries</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>RMSTS - Reseller Management & Sales Tracking System | Educational Exam Bundles</p>
+            <p>© 2025 Group Kacip Project. For demonstration purposes only.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RMSTS - Checkout</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">RMSTS <span>Store</span></a>
+                <div class="nav-links">
+                    <a href="index.html">Continue Shopping</a>
+                    <a href="admin-dashboard.html">Admin Login</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1 class="page-title">Checkout Details</h1>
+            
+            <div class="form-container">
+                <form id="checkoutForm" action="payment.html" method="GET">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+                        <div class="tooltip">Please fill out this field</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                        <div class="tooltip">Please enter a valid email address</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="e.g., 012-3456789" required>
+                        <div class="tooltip">Please enter your phone number</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="product">Selected Product</label>
+                        <select id="product" name="product" required>
+                            <option value="" disabled selected>Select a product</option>
+                            <option value="uasa">Year 6 UASA Exam Set - RM 30.00</option>
+                            <option value="pt3">Form 3 PT3 Practice Papers - RM 45.00</option>
+                            <option value="spm">SPM Add Maths Mastery - RM 55.00</option>
+                        </select>
+                        <div class="tooltip">Please select a product</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-success" style="width: 100%;">
+                            Proceed to Payment
+                        </button>
+                    </div>
+                    
+                    <p style="text-align: center; margin-top: 20px; color: #666; font-size: 0.9rem;">
+                        <i>Note: This is a prototype. No actual payment will be processed.</i>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>RMSTS - Reseller Management & Sales Tracking System | Educational Exam Bundles</p>
+            <p>© 2025 Group Kacip Project. For demonstration purposes only.</p>
+        </div>
+    </footer>
+</body>
+</html>
